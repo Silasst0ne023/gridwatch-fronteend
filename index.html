@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GRIDWATCH GH - community power status reports and electricity safety tips.">
+  <title>GRIDWATCH GH | Community Power Updates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="GRIDWATCH GH home">
+        <span class="brand-mark">G<span>W</span></span>
+        <span><strong>GRIDWATCH</strong><small>GH · COMMUNITY POWER</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span>▦</span> Overview</button>
+        <button class="nav-link" data-view="reports"><span>⌁</span> Power reports</button>
+        <button class="nav-link" data-view="tips"><span>✳</span> Safety & energy tips</button>
+        <button class="nav-link" data-view="profile"><span>◎</span> My profile</button>
+        <button class="nav-link admin-only hidden" data-view="admin"><span>▤</span> Admin panel</button>
+      </nav>
+      <div class="sidebar-note">
+        <div class="note-icon">⚡</div>
+        <strong>Stay informed.</strong>
+        <p>Community updates help neighbours plan their day.</p>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="avatar" id="side-avatar">G</div>
+        <div class="user-mini"><strong id="side-name">Guest user</strong><small id="side-role">Not signed in</small></div>
+        <button class="icon-button" id="auth-button" title="Sign in">↗</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="mobile-menu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Community / <strong id="page-name">Overview</strong></div>
+        <div class="topbar-right">
+          <span class="live-dot"></span><span class="topbar-status">Community feed</span>
+          <button class="button button-dark button-small" id="top-report">＋ Report an update</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="view-overview">
+          <div class="page-heading">
+            <div><p class="eyebrow">MONDAY, COMMUNITY CHECK-IN</p><h1>Good day<span id="greeting-name"></span>.</h1><p class="muted">Here is what is happening with power around your community.</p></div>
+            <div class="heading-location"><span>⌖</span><div><small>YOUR AREA</small><strong id="current-area">Accra, Ghana</strong></div></div>
+          </div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-top"><span>Reports today</span><span class="stat-icon blue">▤</span></div><strong id="stat-reports">0</strong><small class="muted">Community updates</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Areas with outages</span><span class="stat-icon orange">⚡</span></div><strong id="stat-outages">0</strong><small class="muted">Based on recent reports</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Power available</span><span class="stat-icon green">✓</span></div><strong id="stat-on">0</strong><small class="muted">Recent power-on reports</small></article>
+          </div>
+
+          <div class="section-heading"><div><p class="eyebrow">COMMUNITY PULSE</p><h2>Recent power reports</h2></div><button class="text-button" data-goto="reports">View all reports →</button></div>
+          <div class="toolbar">
+            <label class="search-box"><span>⌕</span><input id="overview-search" type="search" placeholder="Search neighbourhood or area"></label>
+            <select id="overview-status" aria-label="Filter by status"><option value="">All statuses</option><option>Power On</option><option>Outage</option><option>Low Voltage</option></select>
+          </div>
+          <div class="report-list" id="overview-report-list"></div>
+          <article class="panel" style="margin-top:18px"><div class="section-heading compact"><div><p class="eyebrow">YOUR NEIGHBOURHOOD</p><h3>Recent area summary</h3></div></div><p class="muted" id="area-summary">Sign in and set your neighbourhood in My profile to see a seven-day summary.</p></article>
+          <div class="bottom-grid">
+            <article class="panel tip-feature">
+              <div class="panel-kicker">POWER SMARTER</div><div class="tip-symbol">✳</div><h3>Small steps can protect your appliances.</h3>
+              <p>Unplug sensitive electronics during storms and use a suitable surge protector.</p>
+              <button class="text-button" data-goto="tips">Explore safety tips →</button>
+            </article>
+            <article class="panel community-panel"><div class="section-heading compact"><div><p class="eyebrow">COMMUNITY</p><h3>Help keep reports useful</h3></div><span class="community-icon">♧</span></div><p class="muted">Confirm a recent report when you have reliable information about the power situation in your area.</p><div class="community-rule"><span class="live-dot"></span> Reports are community-submitted and may change.</div></article>
+          </div>
+        </section>
+
+        <section class="view" id="view-reports">
+          <div class="page-heading"><div><p class="eyebrow">POWER STATUS FEED</p><h1>Power reports</h1><p class="muted">Share an update or check the latest reports from nearby areas.</p></div><button class="button button-dark" id="new-report">＋ New report</button></div>
+          <div class="toolbar report-toolbar">
+            <label class="search-box"><span>⌕</span><input id="report-search" type="search" placeholder="Search by area"></label>
+            <select id="report-filter-status" aria-label="Filter status"><option value="">All statuses</option><option>Power On</option><option>Outage</option><option>Low Voltage</option></select>
+            <select id="report-sort" aria-label="Filter recency"><option value="">Any time</option><option value="24h">Last 24 hours</option><option value="7d">Last 7 days</option><option value="30d">Last 30 days</option></select>
+          </div>
+          <div class="report-list" id="all-report-list"></div>
+        </section>
+
+        <section class="view" id="view-tips">
+          <div class="page-heading"><div><p class="eyebrow">LEARN & STAY SAFE</p><h1>Safety and energy tips</h1><p class="muted">Practical reminders for using electricity and backup power more safely.</p></div></div>
+          <div class="toolbar"><label class="search-box"><span>⌕</span><input id="tip-search" type="search" placeholder="Search tips"></label><select id="tip-filter" aria-label="Filter tips"><option value="">All topics</option><option>Safety</option><option>Energy saving</option><option>Backup power</option></select></div>
+          <div class="tips-grid" id="tips-grid"></div>
+        </section>
+
+        <section class="view" id="view-profile">
+          <div class="page-heading"><div><p class="eyebrow">YOUR ACCOUNT</p><h1>My profile</h1><p class="muted">Keep your community details up to date.</p></div></div>
+          <div class="panel profile-panel">
+            <div class="profile-heading"><div class="avatar avatar-large" id="profile-avatar">G</div><div><h2 id="profile-display-name">Guest user</h2><p class="muted" id="profile-email">Sign in to manage your profile</p></div></div>
+            <form id="profile-form" class="form-grid">
+              <label>Full name<input name="name" id="profile-name" required placeholder="Your name"></label>
+              <label>Email address<input name="email" id="profile-email-input" type="email" required placeholder="you@example.com" disabled></label>
+              <label>City / neighbourhood<input name="area" id="profile-area" placeholder="e.g. Madina"></label>
+              <label>Preferred backup setup<select name="backup" id="profile-backup"><option value="None">None</option><option>Power bank</option><option>Inverter</option><option>Solar</option><option>Generator</option></select></label>
+              <div class="form-actions"><button class="button button-dark" type="submit">Save profile</button><span class="form-message" id="profile-message"></span></div>
+            </form>
+          </div>
+        </section>
+
+        <section class="view" id="view-admin">
+          <div class="page-heading"><div><p class="eyebrow">PLATFORM MANAGEMENT</p><h1>Admin panel</h1><p class="muted">Review community reports and keep the feed reliable.</p></div></div>
+          <div class="stat-grid admin-stats"><article class="stat-card"><div class="stat-top"><span>Total reports</span><span class="stat-icon blue">▤</span></div><strong id="admin-total">0</strong></article><article class="stat-card"><div class="stat-top"><span>Registered users</span><span class="stat-icon green">◎</span></div><strong id="admin-users">0</strong></article><article class="stat-card"><div class="stat-top"><span>Active outage areas</span><span class="stat-icon orange">!</span></div><strong id="admin-outage-areas">0</strong></article></div>
+          <div class="section-heading"><div><p class="eyebrow">MODERATION</p><h2>Manage reports</h2></div></div>
+          <div class="report-list" id="admin-report-list"></div>
+          <div class="panel admin-tip-form"><h3>Publish or edit a safety advisory</h3><form id="admin-tip-form" class="form-grid"><label>Title<input name="title" required></label><label>Topic<select name="topic"><option>Safety</option><option>Energy saving</option><option>Backup power</option></select></label><label class="full-width">Advice<textarea name="body" rows="3" required></textarea></label><div class="form-actions"><button class="button button-dark" type="submit">Publish tip</button><span class="form-message" id="admin-tip-message"></span></div></form></div>
+        </section>
+      </div>
+      <footer class="footer"><span>GRIDWATCH GH</span><span>Community information · Use your own judgement for safety decisions.</span></footer>
+    </main>
+  </div>
+
+  <dialog id="report-dialog" class="modal">
+    <form id="report-form" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">COMMUNITY UPDATE</p><h2>Submit a power report</h2></div><button class="icon-button" type="button" data-close="report-dialog">×</button></div>
+      <label>Area / neighbourhood<input name="area" required placeholder="e.g. East Legon"></label>
+      <label>Current status<select name="status" required><option>Power On</option><option>Outage</option><option>Low Voltage</option></select></label>
+      <label>Estimated duration or notes<textarea name="notes" rows="3" placeholder="Add a useful detail (optional)"></textarea></label>
+      <p class="muted small">Only submit information you believe to be accurate.</p>
+      <div class="modal-actions"><button class="button button-light" type="button" data-close="report-dialog">Cancel</button><button class="button button-dark" type="submit">Post report</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="auth-dialog" class="modal">
+    <form id="auth-form" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">WELCOME TO GRIDWATCH</p><h2 id="auth-title">Sign in</h2></div><button class="icon-button" type="button" data-close="auth-dialog">×</button></div>
+      <div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-mode="login">Sign in</button><button type="button" class="auth-tab" data-auth-mode="register">Create account</button></div>
+      <label class="register-only hidden">Full name<input name="name" placeholder="Your name"></label>
+      <label>Email address<input name="email" type="email" required placeholder="you@example.com"></label>
+      <label>Password<input name="password" type="password" required minlength="8" placeholder="At least 6 characters"></label>
+      <label class="register-only hidden">Your neighbourhood<input name="area" placeholder="e.g. Adenta"></label>
+      <label class="register-only hidden">Backup setup<select name="backup"><option>None</option><option>Power bank</option><option>Inverter</option><option>Solar</option><option>Generator</option></select></label>
+      <p class="form-message" id="auth-message"></p>
+      <div class="modal-actions"><button class="button button-dark" type="submit" id="auth-submit">Sign in</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
