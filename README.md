@@ -31,4 +31,4 @@ For the full application functionality, configure the frontend API URL to point 
 The backend source code is available in the GRIDWATCH GH Backend repository.
 
 ## Author
-GRIDWATCH GH Project
+Nazir Afaa
